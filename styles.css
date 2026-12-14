@@ -225,3 +225,18 @@ footer { background: #C42D18; padding-top: 36px; padding-bottom: 36px; }
 .see-it-cta { background: transparent; color: #FFF3DC; border: 2px solid #FFF3DC; }
 .see-it-cta:hover { background: #FFF3DC; color: #1B2FC4; }
 @media (max-width: 640px) { .demo-frame { height: 1600px; } }
+
+/* ---- Public Info Commons newsletter (Dec 14 2026): home-page section + public-info-commons/ page ---- */
+.newsletter { background: #FFF3DC; padding-top: 88px; padding-bottom: 88px; }
+.nl-page { padding-top: 72px; }
+.nl-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: start; }
+.nl-h2 { margin-top: 16px; max-width: 20ch; font-family: "Baloo 2", cursive; font-weight: 800; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; color: #1B2FC4; }
+.nl-copy .section-body + .section-body { margin-top: 16px; }
+.nl-archive-link { font-weight: 700; color: #1B2FC4; }
+.nl-card p { margin-bottom: 18px; }
+.nl-form { display: flex; flex-direction: column; gap: 12px; }
+.nl-label { font-size: 14px; font-weight: 700; color: #4A3B2E; }
+.nl-input { height: 56px; padding: 0 20px; border: 2px solid #1B2FC4; border-radius: 999px; background: #FFFFFF; font-family: "DM Sans", sans-serif; font-size: 17px; color: #1B2FC4; }
+.nl-input::placeholder { color: #7A6A5A; }
+.nl-input:focus { outline: 3px solid #FFD028; outline-offset: 2px; }
+.nl-submit { border: 0; cursor: pointer; justify-content: center; }

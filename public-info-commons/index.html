@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Info Commons — Civic Action Toolbox</title>
+<meta name="description" content="Public Info Commons is a monthly-ish newsletter from the Civic Action Toolbox team at Planet Detroit, for people turning public information into public good.">
+<meta property="og:title" content="Public Info Commons">
+<meta property="og:description" content="On the future of useful information. A monthly-ish newsletter from the team behind Civic Action Toolbox.">
+<link rel="icon" href="../assets/cat-icon-favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<!-- Google Analytics 4 (shared property with civiclab; filter by hostname in reports) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QQJ9SVV07"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5QQJ9SVV07');
+  // Dec 14 2026: the newsletter signup is its own funnel step, logged as
+  // newsletter_signup with where the form sits (this page or the home page).
+  document.addEventListener('submit', function(e) {
+    if (e.target.classList.contains('nl-form')) {
+      gtag('event', 'newsletter_signup', { form_location: 'newsletter page' });
+    }
+  });
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link && link.classList.contains('nl-archive-link')) {
+      gtag('event', 'newsletter_archive_click', { link_url: link.href });
+    }
+  });
+</script>
+</head>
+<body>
+<!-- HEADER -->
+<section class="hero demo-hero">
+  <div class="inner">
+    <div class="topbar">
+      <a href="../" class="lockup lockup-link" aria-label="Civic Action Toolbox home">
+        <img src="../assets/cat-icon-reverse-cream.svg" alt="" class="lockup-icon">
+        <div class="lockup-word">
+          <div class="word-civic">Civic Action</div>
+          <div class="word-toolbox">Toolbox</div>
+        </div>
+      </a>
+      <span class="coming">The newsletter</span>
+    </div>
+    <div class="accent-rule"></div>
+    <h1>Public Info Commons</h1>
+    <p class="hero-body">On the future of useful information. A monthly-ish newsletter from the team behind Civic Action Toolbox, for people turning public information into public good, in newsrooms, civic tech, nonprofits and city halls.</p>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="newsletter nl-page">
+  <div class="inner nl-cols">
+    <div class="nl-copy">
+      <div class="eyebrow">What you get</div>
+      <h2 class="nl-h2">People, products and ideas, about once a month.</h2>
+      <p class="section-body">Nina Ignaczak and Ashley Woods Branch share the work of people they admire, what they're building with the Toolbox, and what's on their radar: shared civic data, newsroom-built products, and the funding and relationships that make them possible.</p>
+      <p class="section-body"><a href="https://public-info-commons.vercel.app/" class="nl-archive-link">Read past issues</a></p>
+    </div>
+    <div class="pilot-card nl-card">
+      <h3>Get the next issue</h3>
+      <p>One email a month or so. Unsubscribe any time.</p>
+      <!-- Posts straight to ActiveCampaign form 7 ("Public Info Commons | Subscribe"). No ActiveCampaign script. -->
+      <form class="nl-form" action="https://planetdetroit11804.activehosted.com/proc.php" method="post">
+        <input type="hidden" name="u" value="7">
+        <input type="hidden" name="f" value="7">
+        <input type="hidden" name="s">
+        <input type="hidden" name="c" value="0">
+        <input type="hidden" name="m" value="0">
+        <input type="hidden" name="act" value="sub">
+        <input type="hidden" name="v" value="2">
+        <input type="hidden" name="or" value="ef803a0b-fb57-4b02-891e-1136cd60e98f">
+        <label class="nl-label" for="nl-email">Email address</label>
+        <input class="nl-input" id="nl-email" name="email" type="email" placeholder="you@newsroom.org" autocomplete="email" required>
+        <button type="submit" class="btn-pill nl-submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner footer-row">
+    <img src="../assets/cat-icon-reverse-cream.svg" alt="Civic Action Toolbox" class="footer-icon">
+    <span class="footer-domain">civicactiontoolbox.org</span>
+  </div>
+</footer>
+</body>
+</html>

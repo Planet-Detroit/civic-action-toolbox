@@ -151,6 +151,39 @@ demo_parser.feed(demo_src)
 demo_unbalanced = {t: n for t, n in demo_parser.counts.items() if n != 0}
 check("Demo page tags balanced", not demo_unbalanced, str(demo_unbalanced))
 
+# ---- Public Info Commons newsletter (public-info-commons/index.html, Dec 14 2026) ----
+# The home page carries a signup box and a link to the newsletter page; both
+# forms post straight to ActiveCampaign form 7 (no ActiveCampaign script),
+# and each signup logs a newsletter_signup GA event with its location.
+AC_ACTION = "https://planetdetroit11804.activehosted.com/proc.php"
+AC_HIDDEN = {"u": "7", "f": "7", "c": "0", "m": "0", "act": "sub", "v": "2",
+             "or": "ef803a0b-fb57-4b02-891e-1136cd60e98f"}
+nl_src = (ROOT / "public-info-commons" / "index.html").read_text()
+for label, src in (("Home page", html_src), ("Newsletter page", nl_src)):
+    form = re.search(r'<form class="nl-form" action="' + re.escape(AC_ACTION) + r'" method="post">([\s\S]*?)</form>', src)
+    check(f"{label} form posts to ActiveCampaign form 7", form is not None)
+    body = form.group(1) if form else ""
+    check(f"{label} form carries the form's hidden fields",
+          all(f'name="{k}" value="{v}"' in body for k, v in AC_HIDDEN.items()))
+    check(f"{label} form has a labelled email input and a Subscribe button",
+          'for="nl-email"' in body and 'id="nl-email"' in body and 'type="email"' in body
+          and 'required' in body and ">Subscribe</button>" in body)
+    check(f"{label} loads no ActiveCampaign script",
+          not re.search(r'<script[^>]+activehosted', src))
+    check(f"{label} logs newsletter_signup", "newsletter_signup" in src)
+check("Home page links to the newsletter page",
+      'href="public-info-commons/"' in html_src and "nl-archive-link" in html_src)
+check("Newsletter page links to the archive",
+      re.search(r'href="https://(public-info-commons\.vercel\.app|publicinfocommons\.org)/"[^>]*nl-archive-link', nl_src) is not None)
+check("Newsletter page names Nina and Ashley",
+      "Nina Ignaczak" in nl_src and "Ashley Woods Branch" in nl_src)
+check("Newsletter page uses no em dashes in its own copy",
+      "\u2014" not in nl_src.split("<body>")[1].replace("Public Info Commons — Civic Action Toolbox", ""))
+nl_parser = TagBalance()
+nl_parser.feed(nl_src)
+nl_unbalanced = {t: n for t, n in nl_parser.counts.items() if n != 0}
+check("Newsletter page tags balanced", not nl_unbalanced, str(nl_unbalanced))
+
 print()
 if failures:
     print(f"{len(failures)} check(s) failed")

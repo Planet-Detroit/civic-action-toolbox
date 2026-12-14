@@ -18,6 +18,10 @@ Added Oct 17, 2026 (the "try it right away" decision): a real Planet Detroit sto
 
 The button opens the **"Civic Action Toolbox — Beta Waitlist"** Google Form in a new tab — the same form used on civiclab.planetdetroit.org. Responses live in the form's **Responses** tab in Google Forms.
 
+## Public Info Commons newsletter (`public-info-commons/`, Dec 14 2026)
+
+A page about the newsletter plus a signup box, and a matching signup section on the home page (between the stats band and "Who's behind it"). Both forms post straight to ActiveCampaign form 7, "Public Info Commons | Subscribe" (list 13), with no ActiveCampaign script on the page; ActiveCampaign redirects to the newsletter site's thank-you page. The hidden fields in the forms belong to form 7; if that form is ever recreated, copy the new values from its public page. Signups log `newsletter_signup` (with `form_location`), archive links log `newsletter_archive_click`. The archive link points at the newsletter site (publicinfocommons.org once the domain is live). The newsletter site itself lives in `Planet-Detroit/public-info-commons`.
+
 ## DNS setup (one-time, at the domain registrar)
 
 For civicactiontoolbox.org to show this page, these records must exist wherever the domain's DNS is managed:

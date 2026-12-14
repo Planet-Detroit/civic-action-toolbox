@@ -22,6 +22,12 @@
   gtag('js', new Date());
   gtag('config', 'G-5QQJ9SVV07');
 
+  // Dec 14 2026: newsletter signup on the home page.
+  document.addEventListener('submit', function(e) {
+    if (e.target.classList.contains('nl-form')) {
+      gtag('event', 'newsletter_signup', { form_location: 'home page' });
+    }
+  });
   document.addEventListener('click', function(e) {
     var link = e.target.closest('a');
     if (!link) return;
@@ -189,6 +195,34 @@
     <div>
       <div class="stat-numeral">10<span class="stat-unit">min</span></div>
       <p class="stat-caption">From paste to published action box.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="inner nl-cols">
+    <div class="nl-copy">
+      <div class="eyebrow">The newsletter</div>
+      <h2 class="nl-h2">Public Info Commons</h2>
+      <p class="section-body">On the future of useful information. A monthly-ish letter from the Toolbox team on who's building what with public data, and what we're learning along the way. <a href="public-info-commons/" class="nl-archive-link">About the newsletter</a></p>
+    </div>
+    <div class="pilot-card nl-card">
+      <h3>Get the next issue</h3>
+      <!-- Posts straight to ActiveCampaign form 7 ("Public Info Commons | Subscribe"). No ActiveCampaign script. -->
+      <form class="nl-form" action="https://planetdetroit11804.activehosted.com/proc.php" method="post">
+        <input type="hidden" name="u" value="7">
+        <input type="hidden" name="f" value="7">
+        <input type="hidden" name="s">
+        <input type="hidden" name="c" value="0">
+        <input type="hidden" name="m" value="0">
+        <input type="hidden" name="act" value="sub">
+        <input type="hidden" name="v" value="2">
+        <input type="hidden" name="or" value="ef803a0b-fb57-4b02-891e-1136cd60e98f">
+        <label class="nl-label" for="nl-email">Email address</label>
+        <input class="nl-input" id="nl-email" name="email" type="email" placeholder="you@newsroom.org" autocomplete="email" required>
+        <button type="submit" class="btn-pill nl-submit">Subscribe</button>
+      </form>
     </div>
   </div>
 </section>
