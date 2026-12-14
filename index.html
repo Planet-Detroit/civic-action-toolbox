@@ -25,7 +25,7 @@
   // Dec 14 2026: newsletter signup on the home page.
   document.addEventListener('submit', function(e) {
     if (e.target.classList.contains('nl-form')) {
-      gtag('event', 'newsletter_signup', { form_location: 'home page hero' });
+      gtag('event', 'newsletter_signup', { form_location: 'home page band' });
     }
   });
   document.addEventListener('click', function(e) {
@@ -68,23 +68,26 @@
       <a href="see-it-work/" class="btn-pill see-it-cta">See it work</a>
       <span class="cta-note">Two minutes. No commitment.</span>
     </div>
-    <!-- Public Info Commons newsletter signup (Dec 14 2026). Posts straight to ActiveCampaign form 7; no ActiveCampaign script. -->
-    <div class="hero-nl">
-      <p class="hero-nl-label"><strong>Public Info Commons</strong>, our monthly-ish newsletter on the future of useful information. <a href="https://publicinfocommons.org/" class="nl-archive-link hero-nl-link">Read it</a> · <a href="public-info-commons/" class="nl-archive-link hero-nl-link">About</a></p>
-      <form class="nl-form hero-nl-form" action="https://planetdetroit11804.activehosted.com/proc.php" method="post">
-        <input type="hidden" name="u" value="7">
-        <input type="hidden" name="f" value="7">
-        <input type="hidden" name="s">
-        <input type="hidden" name="c" value="0">
-        <input type="hidden" name="m" value="0">
-        <input type="hidden" name="act" value="sub">
-        <input type="hidden" name="v" value="2">
-        <input type="hidden" name="or" value="ef803a0b-fb57-4b02-891e-1136cd60e98f">
-        <label class="nl-label hero-nl-sr" for="nl-email">Email address</label>
-        <input class="nl-input hero-nl-input" id="nl-email" name="email" type="email" placeholder="you@newsroom.org" autocomplete="email" required>
-        <button type="submit" class="btn-pill nl-submit hero-nl-submit">Subscribe</button>
-      </form>
-    </div>
+  </div>
+</section>
+
+<!-- PUBLIC INFO COMMONS: newsletter signup band (Dec 14 2026). Posts straight to ActiveCampaign form 7; no ActiveCampaign script. -->
+<section class="nl-band">
+  <div class="inner nl-band-inner">
+    <p class="nl-band-label"><strong>Public Info Commons</strong>, our monthly-ish newsletter on the future of useful information. <a href="https://publicinfocommons.org/" class="nl-archive-link">Read it</a> · <a href="public-info-commons/" class="nl-archive-link">About</a></p>
+    <form class="nl-form nl-band-form" action="https://planetdetroit11804.activehosted.com/proc.php" method="post">
+      <input type="hidden" name="u" value="7">
+      <input type="hidden" name="f" value="7">
+      <input type="hidden" name="s">
+      <input type="hidden" name="c" value="0">
+      <input type="hidden" name="m" value="0">
+      <input type="hidden" name="act" value="sub">
+      <input type="hidden" name="v" value="2">
+      <input type="hidden" name="or" value="ef803a0b-fb57-4b02-891e-1136cd60e98f">
+      <label class="nl-label nl-sr" for="nl-email">Email address</label>
+      <input class="nl-input" id="nl-email" name="email" type="email" placeholder="you@newsroom.org" autocomplete="email" required>
+      <button type="submit" class="btn-pill nl-submit">Subscribe</button>
+    </form>
   </div>
 </section>
 
