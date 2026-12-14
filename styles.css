@@ -240,3 +240,14 @@ footer { background: #C42D18; padding-top: 36px; padding-bottom: 36px; }
 .nl-input::placeholder { color: #7A6A5A; }
 .nl-input:focus { outline: 3px solid #FFD028; outline-offset: 2px; }
 .nl-submit { border: 0; cursor: pointer; justify-content: center; }
+
+/* Newsletter signup inside the hero (moved there Dec 14 2026) */
+.hero-nl { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255, 243, 220, 0.35); max-width: 560px; }
+.hero-nl-label { font-size: 15px; line-height: 1.5; color: #FFF3DC; }
+.hero-nl-label strong { color: #FFFFFF; }
+.hero-nl-link { color: #FFD028; font-weight: 700; }
+.hero-nl-link:hover { color: #FFD028; text-decoration: underline; }
+.hero-nl-form { flex-direction: row; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hero-nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-nl-input { flex: 1 1 220px; height: 52px; border-color: #FFF3DC; }
+.hero-nl-submit { height: 52px; padding: 0 28px; }

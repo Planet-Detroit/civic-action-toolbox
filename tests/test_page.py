@@ -160,7 +160,7 @@ AC_HIDDEN = {"u": "7", "f": "7", "c": "0", "m": "0", "act": "sub", "v": "2",
              "or": "ef803a0b-fb57-4b02-891e-1136cd60e98f"}
 nl_src = (ROOT / "public-info-commons" / "index.html").read_text()
 for label, src in (("Home page", html_src), ("Newsletter page", nl_src)):
-    form = re.search(r'<form class="nl-form" action="' + re.escape(AC_ACTION) + r'" method="post">([\s\S]*?)</form>', src)
+    form = re.search(r'<form class="nl-form[^"]*" action="' + re.escape(AC_ACTION) + r'" method="post">([\s\S]*?)</form>', src)
     check(f"{label} form posts to ActiveCampaign form 7", form is not None)
     body = form.group(1) if form else ""
     check(f"{label} form carries the form's hidden fields",
